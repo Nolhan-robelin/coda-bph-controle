@@ -3,7 +3,8 @@
 require_once 'inc/page.inc.php';
 
 const MAXIMUM_ALUMETTES = 21;
-$
+$phpChoice = "";
+
 function afficherAlumettes (int $nbAlumettes = MAXIMUM_ALUMETTES): string{
     $alumettes = "<p>";
 
@@ -30,6 +31,11 @@ else{
 
 }
 
+$gagnant = "";
+if ($nombreAlumettesRestantes === 0 && $phpChoice === "") {
+    $gagnant = "<p>Le gagnant est PHP !</p>";
+}
+
 $choixMaxPhp = $nombreAlumettesRestantes <= 3? $nombreAlumettesRestantes: 3;
 
 $phpChoice = random_int(1, $choixMaxPhp);
@@ -38,6 +44,10 @@ $phpChoiceText = "";
 if ($errorMessageTake === "" && $nombreAlumettesRestantes !== MAXIMUM_ALUMETTES){
     $nombreAlumettesRestantes -= $phpChoice;
     $phpChoiceText = "<p>PHP retire $phpChoice allumettes</p>";
+}
+
+if ($nombreAlumettesRestantes === 0 && $phpChoice !== "") {
+    $gagnant = "<p>Le gagnant est Toi !</p>";
 }
 
 $html = "<h1>Le jeu des allumettes</h1>";
@@ -59,5 +69,6 @@ $page->addContent($html);
 $page->addContent($alumettesAffiche);
 $page->addContent($phpChoiceText);
 $page->addContent($errorMessageTake); 
+$page->addContent($gagnant); 
 $page->addContent($form); 
 echo $page->render();
